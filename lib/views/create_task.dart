@@ -31,7 +31,7 @@ class _CreateTaskState extends State<CreateTask> {
                 try{
                   isLoading = true;
                   setState(() {});
-                  await TaskService().createTask(
+                  await TaskServices().createTask(
                       token: userProvider.getToken().toString(),
                       description: description.text.toString())
                       .then((val){

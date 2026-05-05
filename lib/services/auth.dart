@@ -6,7 +6,7 @@ import 'package:mustafa_api/models/register.dart';
 import 'package:mustafa_api/models/user.dart';
 
 class AuthService{
-  String baseUrl = "https://todo-nu-plum-19.vercel.app/";
+  String baseUrl = "https://todo-nu-plum-19.vercel.app";
   ///Register User
   Future<RegisterModel> registerUser({
     required String name,

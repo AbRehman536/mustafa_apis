@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mustafa_api/provider/provider.dart';
 import 'package:mustafa_api/services/auth.dart';
+import 'package:mustafa_api/views/get_all_task.dart';
 import 'package:mustafa_api/views/register.dart';
 import 'package:provider/provider.dart';
 
@@ -41,12 +42,16 @@ class _LoginState extends State<Login> {
                     await AuthService().getProfile(
                         token: userProvider.getToken().toString())
                         .then((value){
+                      isLoading = false;
+                      setState(() {});
                       showDialog(
                         context: context, builder: (BuildContext context) {
                         return AlertDialog(
                           content: Text("Login Successfully"),
                           actions: [
-                            TextButton(onPressed: (){}, child: Text("Okay"))
+                            TextButton(onPressed: (){
+                              Navigator.push(context, MaterialPageRoute(builder: (context)=>GetAllTask()));
+                            }, child: Text("Okay"))
                           ],
                         );
                       },);
