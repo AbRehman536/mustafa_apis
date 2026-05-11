@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:mustafa_api/models/taskListing.dart';
 import 'package:mustafa_api/services/task.dart';
 import 'package:mustafa_api/views/create_task.dart';
+import 'package:mustafa_api/views/filter_task.dart';
 import 'package:mustafa_api/views/get_completed_task.dart';
 import 'package:mustafa_api/views/get_incompleted_task.dart';
+import 'package:mustafa_api/views/search_task.dart';
 import 'package:mustafa_api/views/update_task.dart';
 import 'package:provider/provider.dart';
 
@@ -32,6 +34,12 @@ class _GetAllTaskState extends State<GetAllTask> {
           IconButton(onPressed: (){
             Navigator.push(context, MaterialPageRoute(builder: (context)=> GetInCompletedTask()));
           }, icon: Icon(Icons.incomplete_circle)),
+          IconButton(onPressed: (){
+            Navigator.push(context, MaterialPageRoute(builder: (context)=> SearchTask()));
+          }, icon: Icon(Icons.search)),
+          IconButton(onPressed: (){
+            Navigator.push(context, MaterialPageRoute(builder: (context)=> FilterTask()));
+          }, icon: Icon(Icons.filter)),
         ],
       ),
       floatingActionButton: FloatingActionButton(onPressed: (){
