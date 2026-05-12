@@ -5,6 +5,7 @@ import 'package:mustafa_api/views/create_task.dart';
 import 'package:mustafa_api/views/filter_task.dart';
 import 'package:mustafa_api/views/get_completed_task.dart';
 import 'package:mustafa_api/views/get_incompleted_task.dart';
+import 'package:mustafa_api/views/get_profile.dart';
 import 'package:mustafa_api/views/search_task.dart';
 import 'package:mustafa_api/views/update_task.dart';
 import 'package:provider/provider.dart';
@@ -40,6 +41,9 @@ class _GetAllTaskState extends State<GetAllTask> {
           IconButton(onPressed: (){
             Navigator.push(context, MaterialPageRoute(builder: (context)=> FilterTask()));
           }, icon: Icon(Icons.filter)),
+          IconButton(onPressed: (){
+            Navigator.push(context, MaterialPageRoute(builder: (context)=> GetProfile()));
+          }, icon: Icon(Icons.person)),
         ],
       ),
       floatingActionButton: FloatingActionButton(onPressed: (){
